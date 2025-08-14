@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Portfolio</title>
+  <meta name="description" content="Basic portfolio built with HTML, CSS, and JavaScript" />
+  <style>
+    :root{
+      --bg: #0f1226; /* dark indigo */
+      --bg-soft: #171a36;
+      --text: #eef2ff;
+      --muted: #b6c1ff;
+      --brand: #7c5cff;
+      --brand-2: #22d3ee;
+      --card: #121633;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    [data-theme="light"]{
+      --bg: #f8fafc;
+      --bg-soft: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --brand: #4f46e5;
+      --brand-2: #0ea5e9;
+      --card: #ffffff;
+      --shadow: 0 10px 20px rgba(2,6,23,.08);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text); background: radial-gradient(1200px 800px at 80% -10%, rgba(124,92,255,.25), transparent 50%),
+      radial-gradient(1000px 600px at -10% 10%, rgba(34,211,238,.18), transparent 45%), var(--bg);
+      line-height:1.65;
+    }
+
+    /* Layout */
+    .container{max-width:1100px; margin:0 auto; padding:0 1rem}
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(6px); background: color-mix(in oklab, var(--bg-soft) 80%, transparent); border-bottom:1px solid color-mix(in oklab, var(--text) 15%, transparent)}
+    .nav{display:flex; align-items:center; justify-content:space-between; height:64px}
+    .brand{display:flex; align-items:center; gap:.6rem; font-weight:800; letter-spacing:.5px}
+    .logo{width:28px; height:28px; border-radius:8px; background: conic-gradient(from 180deg, var(--brand), var(--brand-2)); box-shadow: var(--shadow)}
+    nav a{color:var(--text); text-decoration:none; padding:.4rem .7rem; border-radius:10px; opacity:.85}
+    nav a:hover, nav a.active{background: color-mix(in oklab, var(--brand) 18%, transparent)}
+    .actions{display:flex; gap:.5rem; align-items:center}
+    .btn{display:inline-flex; align-items:center; gap:.4rem; padding:.55rem .9rem; border-radius:12px; border:1px solid color-mix(in oklab, var(--text) 18%, transparent); background: color-mix(in oklab, var(--bg-soft) 80%, transparent); color:var(--text); cursor:pointer}
+    .btn:hover{transform:translateY(-1px)}
+    .menu-btn{display:none}
+
+    /* Hero */
+    .hero{padding:80px 0 60px}
+    .hero-grid{display:grid; grid-template-columns: 1.1fr .9fr; gap:2rem; align-items:center}
+    .title{font-size:clamp(2rem, 4vw + .5rem, 3.2rem); line-height:1.1; margin:.2rem 0 1rem; font-weight:900}
+    .subtitle{color:var(--muted); max-width:56ch}
+    .pill{display:inline-flex; gap:.5rem; align-items:center; font-weight:700; padding:.35rem .7rem; border-radius:100px; border:1px dashed color-mix(in oklab, var(--brand) 35%, transparent); color:var(--brand); background: color-mix(in oklab, var(--brand) 10%, transparent)}
+    .cta{margin-top:1.2rem; display:flex; gap:.8rem; flex-wrap:wrap}
+    .cta .btn.primary{background: linear-gradient(135deg, var(--brand), var(--brand-2)); border:none; font-weight:700}
+    .cta .btn.ghost{background:transparent}
+    .mock{
+      aspect-ratio: 4 / 3; background: linear-gradient(145deg, color-mix(in oklab, var(--brand) 18%, transparent), color-mix(in oklab, var(--brand-2) 18%, transparent));
+      border-radius:22px; box-shadow: var(--shadow); position:relative; overflow:hidden; border:1px solid color-mix(in oklab, var(--text) 12%, transparent)
+    }
+    .mock::after{content:""; position:absolute; inset:0; background: radial-gradient(600px 240px at 20% 10%, rgba(255,255,255,.25), transparent 40%)}
+
+    /* Sections */
+    section{padding:72px 0}
+    .section-title{font-size:1.8rem; margin:0 0 .5rem; font-weight:800}
+    .section-sub{color:var(--muted); margin:0 0 1.6rem}
+
+    /* About */
+    .about p{max-width:75ch}
+
+    /* Skills */
+    .chipset{display:flex; gap:.5rem; flex-wrap:wrap}
+    .chip{padding:.45rem .7rem; border-radius:999px; border:1px solid color-mix(in oklab, var(--text) 16%, transparent); background: color-mix(in oklab, var(--bg-soft) 70%, transparent)}
+
+    /* Projects */
+    .grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem}
+    .card{background:var(--card); border-radius:18px; padding:1rem; border:1px solid color-mix(in oklab, var(--text) 10%, transparent); box-shadow: var(--shadow); display:flex; flex-direction:column}
+    .thumb{border-radius:12px; aspect-ratio:16/9; background:linear-gradient(120deg, color-mix(in oklab, var(--brand) 20%, transparent), color-mix(in oklab, var(--brand-2) 20%, transparent)); margin-bottom:.8rem; position:relative; overflow:hidden}
+    .thumb::after{content:""; position:absolute; inset:0; background: radial-gradient(400px 160px at 20% 10%, rgba(255,255,255,.25), transparent 40%)}
+    .card h3{margin:.1rem 0 .4rem}
+    .card p{color:var(--muted)}
+    .card .meta{margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:.5rem}
+    .link{display:inline-flex; align-items:center; gap:.4rem; text-decoration:none; color:var(--text)}
+
+    /* Contact */
+    form{display:grid; gap:.8rem; max-width:640px}
+    input, textarea{width:100%; padding:.8rem 1rem; border-radius:12px; border:1px solid color-mix(in oklab, var(--text) 16%, transparent); background: color-mix(in oklab, var(--bg-soft) 70%, transparent); color:var(--text)}
+    textarea{min-height:120px}
+
+    /* Footer */
+    footer{padding:36px 0; border-top:1px solid color-mix(in oklab, var(--text) 12%, transparent)}
+    .small{color:var(--muted); font-size:.95rem}
+
+    /* Utilities */
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns: 1fr;}
+      .grid{grid-template-columns: repeat(2, 1fr)}
+      nav{position:fixed; inset:64px 0 auto 0; background:var(--bg-soft); border-bottom:1px solid color-mix(in oklab, var(--text) 10%, transparent); transform:translateY(-120%); transition:.25s ease;}
+      nav.open{transform:translateY(0)}
+      .menu-btn{display:inline-flex}
+      .desktop-only{display:none}
+    }
+    @media (max-width: 580px){
+      .grid{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Go to top">
+        <span class="logo" aria-hidden="true"></span>
+        <span>MyPortfolio</span>
+      </a>
+      <button class="btn menu-btn" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <nav id="nav">
+        <div class="container" style="display:flex; gap:.25rem; padding:.7rem 1rem;">
+          <a href="#about" class="navlink">About</a>
+          <a href="#skills" class="navlink">Skills</a>
+          <a href="#projects" class="navlink">Projects</a>
+          <a href="#contact" class="navlink">Contact</a>
+          <span style="flex:1"></span>
+          <button class="btn" id="themeToggle" aria-label="Toggle theme">🌗 Theme</button>
+          <a class="btn desktop-only" href="#contact">Hire me</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">👋 Hi, I'm <strong>YOUR NAME</strong></span>
+          <h1 class="title">Front‑End Developer & Designer</h1>
+          <p class="subtitle">I build clean, responsive websites and delightful user experiences. Below are a few projects and the technologies I love working with. Let's create something great together.</p>
+          <div class="cta">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn ghost" href="#contact">Get in touch →</a>
+          </div>
+        </div>
+        <div class="mock" aria-label="Portfolio preview graphic"></div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-sub">A short intro to who you are and what you do.</p>
+        <p>
+          I'm a web developer focused on crafting fast, accessible, and visually engaging websites. I enjoy working across the stack, but my strengths are in front‑end development, design systems, and UX. When I'm not coding, you can find me learning new tools, sketching UI ideas, or contributing to open‑source.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <p class="section-sub">Technologies I use regularly.</p>
+        <div class="chipset">
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3 / SASS</span>
+          <span class="chip">JavaScript (ES6+)</span>
+          <span class="chip">React</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">Git & GitHub</span>
+          <span class="chip">Responsive Design</span>
+          <span class="chip">Accessibility (a11y)</span>
+          <span class="chip">Figma</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-sub">A selection of work. Replace with your own.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="thumb" role="img" aria-label="Project thumbnail"></div>
+            <h3>Landing Page UI</h3>
+            <p>Modern marketing site with responsive grid, animations, and contact form.</p>
+            <div class="meta">
+              <span class="chip">HTML • CSS • JS</span>
+              <a class="link" href="#" aria-label="View project">
+                <span>Live Demo</span> →
+              </a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb" role="img" aria-label="Project thumbnail"></div>
+            <h3>Todo Web App</h3>
+            <p>Lightweight task manager with local storage and drag‑and‑drop sorting.</p>
+            <div class="meta">
+              <span class="chip">React</span>
+              <a class="link" href="#" aria-label="View project">
+                <span>GitHub</span> →
+              </a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb" role="img" aria-label="Project thumbnail"></div>
+            <h3>Portfolio Template</h3>
+            <p>Starter template (this one!) you can customize and deploy in minutes.</p>
+            <div class="meta">
+              <span class="chip">Vanilla JS</span>
+              <a class="link" href="#" aria-label="View project">
+                <span>Source</span> →
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-sub">Want to collaborate or have a project in mind? Send a message.</p>
+        <form id="contactForm" novalidate>
+          <label class="sr-only" for="name">Name</label>
+          <input id="name" name="name" placeholder="Your name" required />
+
+          <label class="sr-only" for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="Email address" required />
+
+          <label class="sr-only" for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Your message" required></textarea>
+
+          <button class="btn primary" type="submit">Send Message</button>
+          <p id="formNote" class="small" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; gap:.8rem; align-items:center; justify-content:space-between; flex-wrap:wrap">
+      <p class="small">© <span id="year"></span> Your Name. All rights reserved.</p>
+      <div class="small">
+        <a class="link" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- Theme toggle with persistence ---
+    (function(){
+      const root = document.documentElement;
+      const saved = localStorage.getItem('theme');
+      if(saved){ root.setAttribute('data-theme', saved); }
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'light' ? '' : 'light';
+        if(next){ root.setAttribute('data-theme', next); localStorage.setItem('theme', next); }
+        else{ root.removeAttribute('data-theme'); localStorage.removeItem('theme'); }
+      });
+    })();
+
+    // --- Mobile menu toggle ---
+    const nav = document.getElementById('nav');
+    const menuBtn = document.getElementById('menuToggle');
+    menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+
+    // Close menu on link click (mobile)
+    document.querySelectorAll('.navlink').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+    // --- Active link highlighting on scroll ---
+    const links = document.querySelectorAll('.navlink');
+    const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href')));
+    const setActive = () => {
+      let idx = sections.findIndex(sec => sec.getBoundingClientRect().top > 120);
+      if(idx === -1) idx = sections.length - 1; else idx = Math.max(0, idx - 1);
+      links.forEach((l,i)=> l.classList.toggle('active', i===idx));
+    };
+    document.addEventListener('scroll', setActive, {passive:true});
+    window.addEventListener('load', setActive);
+
+    // --- Contact form (demo validation only) ---
+    const form = document.getElementById('contactForm');
+    const note = document.getElementById('formNote');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      if(!data.name || !data.email || !data.message){
+        note.textContent = 'Please complete all fields.';
+        return;
+      }
+      // Demo only: show success message instead of sending.
+      note.textContent = 'Thanks! Your message has been prepared (demo).';
+      form.reset();
+    });
+
+    // --- Footer year ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
